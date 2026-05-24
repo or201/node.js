@@ -2,7 +2,7 @@
 
 > ⚠️ **Important Running Note:**
 > Open the terminal and run all commands from the project's main root directory (**`Node.js`**).
-> Do not `cd` into any task subdirectories (Task1, Task2, etc.), as file paths and environment variables are defined relative to the root directory.
+> Do not `cd` into any task subdirectories (task1, task2, etc.), as file paths and environment variables are defined relative to the root directory.
 
 ## Installation
 
@@ -24,14 +24,14 @@ An async script called `file_generator` that accepts 2 command-line arguments an
 ### Run:
 
 ```bash
-node Task1/file_generator.js 3 4
+node task1/file_generator.js 3 4
 ```
 
 *(In this example, 3 files will be created: the first with 4 words, the second with 8, and the third with 16.)*
 
 ---
 
-## Task 2 - Joke Fetcher (`jokes`)
+## task 2 - Joke Fetcher (`jokes`)
 
 A script that reads data from a `.env` file and writes a list of jokes on a chosen subject to a file, without duplicates. The project uses the `one-liner-joke` package.
 
@@ -49,7 +49,7 @@ A script that reads data from a `.env` file and writes a list of jokes on a chos
 ### Run:
 
 ```bash
-node Task2/jokes.js
+node task2/jokes.js
 ```
 
 ---
@@ -68,7 +68,7 @@ A script that moves files and folders from a directory named `files_to_move` to 
 ### Run:
 
 ```bash
-node Task3/file_mover.js
+node task3/file_mover.js
 ```
 
 ---
