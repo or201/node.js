@@ -3,11 +3,11 @@ import fs from "fs/promises";
 import oneLinerJoke from "one-liner-joke";
 import { tags } from "./tags.js";
 
-dotenv.config({ path: "Task2/.env" });
+dotenv.config({ path: "task2/.env" });
 
 const amount = Number(process.env.JOKE_AMOUNT) || 50;
 
-const MAX_TRIES = 10000;
+const MAX_TRIES = process.env.MAX_TRIES;
 
 let attempts = 0;
 

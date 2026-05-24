@@ -3,7 +3,7 @@ import readline from "readline/promises";
 
 import {
     createFile,
-    createFileInfolder,
+    createFileInFolder,
     createfolder,
     deleteFile,
     deleteFileFromfolder,
@@ -19,7 +19,7 @@ const start = async () => {
 
   while (userInput !== "9") {
     console.log("\n=================================");
-    console.log("    📁 FILE MANAGER SYSTEM 📁    ");
+    console.log("      FILE MANAGER SYSTEM      ");
     console.log("=================================");
     console.log(" 1. Delete a file");
     console.log(" 2. Create a file");
@@ -75,7 +75,7 @@ const start = async () => {
         {
           const fileName = await rl.question("What is your file name? ");
           const folderPath = await rl.question("What is your folder path? ");
-          await createFileInfolder(fileName, folderPath);
+          await createFileInFolder(fileName, folderPath);
         }
         break;
 

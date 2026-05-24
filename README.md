@@ -1,53 +1,52 @@
-<div dir="rtl">
-# פרויקט Node.js - סקריפטים ומשימות
+# Node.js Project - Scripts and Tasks
 
-> ⚠️ **דגש חשוב להרצה:**
-> יש לפתוח את הטרמינל ולהריץ את כל הפקודות אך ורק מתיקיית השורש הראשית של הפרויקט (**`Node.js`**).
-> אין להיכנס בעזרת `cd` לתוך תיקיות המשימות (Task1, Task2 וכו'), שכן נתיבי הקבצים ומשתני הסביבה מוגדרים יחסית לתיקיית השורש.
+> ⚠️ **Important Running Note:**
+> Open the terminal and run all commands from the project's main root directory (**`Node.js`**).
+> Do not `cd` into any task subdirectories (Task1, Task2, etc.), as file paths and environment variables are defined relative to the root directory.
 
-## התקנה
+## Installation
 
-לפני הרצת הסקריפטים, יש להתקין את התלויות של הפרויקט:
+Before running the scripts, install the project dependencies:
 
 ```bash
 npm install
 ```
 
-## משימה 1 - יוצר הקבצים (Task 1: `file_generator`)
+## Task 1 - File Generator (`file_generator`)
 
-סקריפט אסינכרוני בשם `file_generator` המקבל 2 ארגומנטים משורת הפקודה ויוצר קבצים בתיקייה בשם `created_files`.
+An async script called `file_generator` that accepts 2 command-line arguments and creates files in a directory named `created_files`.
 
-- **ארגומנט ראשון:** כמות הקבצים ליצירה.
-- **ארגומנט שני:** כמות המילים הרנדומליות שיכיל הקובץ הראשון.
-- כל קובץ עוקב יכיל כמות כפולה של מילים מהקובץ הקודם.
-- הסקריפט מדפיס לקונסולה את שם כל קובץ שנוצר ואת כמות המילים שבו.
+- **First argument:** Number of files to create.
+- **Second argument:** Number of random words the first file will contain.
+- Each subsequent file will contain double the word count of the previous one.
+- The script prints to the console the name of each created file and its word count.
 
-### הרצה:
+### Run:
 
 ```bash
 node Task1/file_generator.js 3 4
 ```
 
-_(בדוגמה זו יווצרו 3 קבצים: הראשון עם 4 מילים, השני עם 8 והשלישי עם 16)._
+*(In this example, 3 files will be created: the first with 4 words, the second with 8, and the third with 16.)*
 
 ---
 
-## משימה 2 - שואב הבדיחות (Task 2: `jokes`)
+## Task 2 - Joke Fetcher (`jokes`)
 
-סקריפט הקורא נתונים מקובץ `.env` וכותב לקובץ רשימת בדיחות בנושא נבחר, ללא חזרות. הפרויקט משתמש בחבילה `one-liner-joke`.
+A script that reads data from a `.env` file and writes a list of jokes on a chosen subject to a file, without duplicates. The project uses the `one-liner-joke` package.
 
-### משתני סביבה בקובץ `.env`:
+### Environment variables in `.env`:
 
-- `JOKE_AMOUNT`: כמות הבדיחות שיש לשלוף (ברירת מחדל: 50).
-- `JOKE_SUBJECT`: נושא הבדיחות.
+- `JOKE_AMOUNT`: Number of jokes to fetch (default: 50).
+- `JOKE_SUBJECT`: The subject of the jokes.
 
-### התנהגות:
+### Behavior:
 
-- מוודא שכמות הבדיחות היא לפחות 50. במידה ולא, מודפסת שגיאה מתאימה.
-- מוודא שהנושא הנבחר אכן קיים. במידה ולא, מודפסת שגיאה.
-- כותב את הבדיחות לקובץ בצורה שלא תהיה כפילות של אותה בדיחה.
+- Validates that the joke count is at least 50; if not, an appropriate error is printed.
+- Validates that the chosen subject exists; if not, an error is printed.
+- Writes the jokes to a file with no duplicates.
 
-### הרצה:
+### Run:
 
 ```bash
 node Task2/jokes.js
@@ -55,18 +54,18 @@ node Task2/jokes.js
 
 ---
 
-## משימה 3 - מעביר הקבצים (Task 3: `file_mover`)
+## Task 3 - File Mover (`file_mover`)
 
-סקריפט שמטרתו להעביר קבצים ותיקיות מתיקייה בשם `files_to_move` לתיקייה בשם `moved_files`.
+A script that moves files and folders from a directory named `files_to_move` to a directory named `moved_files`.
 
-### התנהגות:
+### Behavior:
 
-- מעביר את כל התוכן (קבצים ותיקיות) שנמצא ב-`files_to_move` אל התיקייה `moved_files`.
-- מאזין בזמן אמת לשינויים: כל קובץ או תיקייה חדשים שייווצרו בתיקיית המקור יועברו אוטומטית ליעד, ללא צורך בהרצה מחדש של הסקריפט.
-- מדפיס בקונסולה את שם הקובץ/התיקייה שהועברו.
-- מתעד את הפעולות: רושם לקובץ `moved_files.txt` את שמות הקבצים והתיקיות שהועברו.
+- Moves all content (files and folders) found in `files_to_move` to the `moved_files` directory.
+- Listens in real time for changes: any new file or folder created in the source directory will be automatically moved to the destination, without restarting the script.
+- Prints to the console the name of each moved file or folder.
+- Logs operations: records the names of moved files and folders to a file named `moved_files.txt`.
 
-### הרצה:
+### Run:
 
 ```bash
 node Task3/file_mover.js
@@ -74,7 +73,7 @@ node Task3/file_mover.js
 
 ---
 
-## הערות כלליות
+## General Notes
 
-- הפרויקט משתמש ב-`ES Modules` (מוגדר `"type": "module"` ב-`package.json`).
-- מומלץ לוודא שקובץ `.env` נוצר בתיקיית `Task2` לפני הרצת משימה 2.
+- The project uses `ES Modules` (`"type": "module"` is set in `package.json`).
+- It is recommended to ensure the `.env` file is created in the `Task2` directory before running Task 2.

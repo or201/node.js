@@ -2,13 +2,17 @@ import { existsSync, watch } from "fs";
 import fs from "fs/promises";
 import path from "path";
 
-const source = "Task3/files_to_move";
-const destination = "Task3/moved_files";
-const logFile = "Task3/moved_files.txt";
+const source = "task3/files_to_move";
+const destination = "task3/moved_files";
+const logFile = "task3/moved_files.txt";
 
 const moveFiles = async (fileName) => {
   const fullSource = path.join(source, fileName);
   const fullDestination = path.join(destination, fileName);
+
+  if (!existsSync(destination)) {
+    await fs.mkdir(destination);
+  }
 
   if (existsSync(fullSource)) {
     await fs.rename(fullSource, fullDestination);
@@ -26,8 +30,12 @@ const copyFiles = async () => {
   }
 
   watch(source, async (event, file) => {
-    if (file) {
-      await moveFiles(file);
+    try {
+      if (file) {
+        await moveFiles(file);
+      }
+    } catch (error) {
+      console.log(error);
     }
   });
 };
