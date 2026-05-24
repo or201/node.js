@@ -1,0 +1,14 @@
+{
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "one-liner-joke": "^1.2.2"
+  },
+  "scripts": {
+    "fix": "prettier . --write && npx organize-imports-cli ."
+  },
+  "devDependencies": {
+    "organize-imports-cli": "^1.0.2",
+    "prettier": "^3.8.3"
+  }
+}
